@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Damon vs Gray Shadows</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ======= MENU SCREEN ======= -->
+  <div id="screen-menu" class="screen active">
+    <div class="menu-bg-overlay"></div>
+    <div class="menu-content">
+      <div class="title-block">
+        <p class="title-sub">The Night Veil Chronicles</p>
+        <h1 class="title-main">DAMON</h1>
+        <p class="title-vs">vs</p>
+        <h2 class="title-enemy">Gray Shadows</h2>
+      </div>
+      <p class="lore-text">
+        Fallen prince. Endless night. Only you stand between<br/>the last light and eternal darkness.
+      </p>
+      <div class="menu-buttons">
+        <button id="btn-start" class="btn-primary">Begin the Journey</button>
+        <button id="btn-controls" class="btn-secondary">Controls</button>
+      </div>
+      <div id="controls-panel" class="controls-panel hidden">
+        <div class="control-row"><span class="key">W A S D</span><span>or</span><span class="key">↑ ↓ ← →</span><span>Move Damon</span></div>
+        <div class="control-row"><span class="key">SPACE</span><span>Attack (Energy Pulse)</span></div>
+        <div class="control-row"><span class="key">P / ESC</span><span>Pause</span></div>
+      </div>
+      <div class="highscore-display" id="menu-highscore"></div>
+    </div>
+  </div>
+
+  <!-- ======= GAME CANVAS ======= -->
+  <canvas id="game-canvas"></canvas>
+
+  <!-- ======= HUD OVERLAY ======= -->
+  <div id="hud" class="hud hidden">
+    <div class="hud-left">
+      <div class="hud-score-wrap">
+        <span class="hud-label">SCORE</span>
+        <span id="hud-score" class="hud-value">0</span>
+      </div>
+      <div class="hud-score-wrap">
+        <span class="hud-label">BEST</span>
+        <span id="hud-best" class="hud-value">0</span>
+      </div>
+    </div>
+    <div class="hud-center" id="hud-lives"></div>
+    <div class="hud-right">
+      <div id="hud-multiplier" class="multiplier-badge hidden">✦ 2×</div>
+      <div id="hud-shield" class="shield-bar-wrap hidden">
+        <span class="hud-label">SHIELD</span>
+        <div class="shield-bar-track"><div id="shield-bar-fill" class="shield-bar-fill"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= STORY POPUP ======= -->
+  <div id="story-popup" class="story-popup hidden">
+    <div class="story-inner">
+      <div class="story-icon">✦</div>
+      <p id="story-text" class="story-text"></p>
+    </div>
+  </div>
+
+  <!-- ======= AMBIENT FLASH ======= -->
+  <div id="ambient-flash" class="ambient-flash hidden"></div>
+
+  <!-- ======= PAUSE SCREEN ======= -->
+  <div id="screen-pause" class="screen hidden">
+    <div class="pause-content">
+      <h2 class="pause-title">PAUSED</h2>
+      <p class="pause-sub">The night waits for no one…</p>
+      <button id="btn-resume" class="btn-primary">Resume</button>
+      <button id="btn-menu-pause" class="btn-secondary">Main Menu</button>
+    </div>
+  </div>
+
+  <!-- ======= GAME OVER SCREEN ======= -->
+  <div id="screen-gameover" class="screen hidden">
+    <div class="gameover-content">
+      <h2 class="gameover-title">The Light Fades</h2>
+      <p class="gameover-epilogue" id="gameover-epilogue"></p>
+      <div class="gameover-scores">
+        <div class="score-block">
+          <span class="hud-label">FINAL SCORE</span>
+          <span id="go-score" class="score-num">0</span>
+        </div>
+        <div class="score-block">
+          <span class="hud-label">BEST</span>
+          <span id="go-best" class="score-num gold">0</span>
+        </div>
+      </div>
+      <p id="go-new-best" class="new-best-tag hidden">✦ New Record!</p>
+      <button id="btn-restart" class="btn-primary">Rise Again</button>
+      <button id="btn-menu-go" class="btn-secondary">Main Menu</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
